@@ -20,6 +20,7 @@ import type { QueryPagination } from './query-pagination';
 import type { QuerySort } from './query-sort';
 
 export interface QueryRequest {
+    'fields'?: Array<string> | null;
     'filters'?: Array<QueryFilter> | null;
     'sorting'?: Array<QuerySort> | null;
     'pagination'?: QueryPagination;

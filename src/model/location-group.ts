@@ -51,9 +51,13 @@ export interface LocationGroup {
     'isAllLocationsGroup'?: boolean;
     'description'?: string;
     /**
-     * Total number of locations in the group (output only)
+     * Total number of locations in the group (output only). Null while membership is still being resolved — e.g. immediately after creating or updating a DYNAMIC group, when systemStatus is PENDING. Populated once systemStatus becomes VALID. 
      */
-    'groupTotal': number;
+    'groupTotal'?: number | null;
+    /**
+     * Soft delete flag (read-only). Deleted groups are excluded from query results by default unless an explicit filter is supplied.
+     */
+    'deleted'?: boolean | null;
     'eligibility'?: Eligibility;
 }
 

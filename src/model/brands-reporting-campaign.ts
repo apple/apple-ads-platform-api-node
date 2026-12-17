@@ -26,9 +26,6 @@ import type { CampaignSystemStatusReason } from './campaign-system-status-reason
 import type { PromotedObject } from './promoted-object';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ReportingAdChannelType } from './reporting-ad-channel-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ReportingBidStrategy } from './reporting-bid-strategy';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -70,7 +67,6 @@ export interface BrandsReportingCampaign {
     'targeting'?: BrandsTargetingProjection;
     'lifetimeBudget'?: ReportingMoney;
     'dailyBudget'?: ReportingMoney;
-    'adChannelType'?: ReportingAdChannelType;
     'bidStrategy'?: ReportingBidStrategy;
     /**
      * Device class groupBy dimension value.

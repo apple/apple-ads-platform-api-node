@@ -23,6 +23,7 @@ import type { QueryRequest } from './query-request';
 import type { QuerySort } from './query-sort';
 
 export interface CreativeRejectionReasonQueryRequest {
+    'fields'?: Array<string> | null;
     'filters'?: Array<QueryFilter> | null;
     'sorting'?: Array<QuerySort> | null;
     'pagination'?: QueryPagination;

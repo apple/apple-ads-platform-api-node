@@ -24,7 +24,7 @@ export interface TargetCpaSuggestion {
     /**
      * Country or region for this suggestion
      */
-    'countryOrRegion'?: Array<string>;
+    'countriesOrRegions'?: Array<string>;
     'suggestedTargetCPA'?: RecommendationMoney;
     /**
      * App category

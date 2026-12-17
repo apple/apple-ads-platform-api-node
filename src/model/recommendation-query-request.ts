@@ -32,5 +32,9 @@ export interface RecommendationQueryRequest {
      * Filter conditions (promotedObjectId and promotedObjectType are REQUIRED)
      */
     'filters'?: Array<RecommendationFilterCondition>;
+    /**
+     * Optional field selection to reduce response payload
+     */
+    'fields'?: Array<string>;
 }
 

@@ -26,19 +26,40 @@ import type { RequestPagination } from './request-pagination';
 import type { Sorting } from './sorting';
 
 /**
- * Request body for the impression share query endpoint. A filter on promotedObjectId is mandatory. Timezone is fixed to UTC. 
+ * Request body for the impression share query endpoint. Timezone is fixed to UTC. 
  */
 export interface ImpressionShareQueryRequest {
     /**
-     * Filter conditions. At minimum, a promotedObjectId filter must be provided. 
+     * Optional. Columns to include in each response row. If omitted, null, or empty, all columns are returned. The date column (day for DAILY, week for WEEKLY_SUN_SAT) is added automatically based on granularity. day cannot be requested with WEEKLY_SUN_SAT, and week cannot be requested with DAILY. rank is returned only when explicitly requested (or when fields is omitted). 
      */
-    'filters': Array<Filter>;
+    'fields'?: Array<ImpressionShareQueryRequestFieldsEnum>;
     /**
-     * Sort criteria. Maximum 2 sort fields.
+     * Optional filter conditions. Allowed operators per field:  - day: IN, BETWEEN - week: IN (values must be Sunday dates) - promotedObjectId: IN - countryOrRegion: EQUALS, IN - appName, searchTerm: EQUALS, IN, CONTAINS, STARTS_WITH - lowImpressionShare, highImpressionShare: GREATER_THAN, LESS_THAN,   GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, BETWEEN (values 0-1) - rank: EQUALS, GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO,   LESS_THAN_OR_EQUAL_TO, BETWEEN (values >= 1) - searchPopularity1to5: EQUALS, GREATER_THAN, LESS_THAN,   GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, BETWEEN (values 1-5)  day filters cannot be used with WEEKLY_SUN_SAT, and week filters cannot be used with DAILY. 
+     */
+    'filters'?: Array<Filter>;
+    /**
+     * Sort criteria. Maximum 2 sort fields. Any response field can be sorted on. Default: day DESC for DAILY, week DESC for WEEKLY_SUN_SAT. 
      */
     'sorting'?: Array<Sorting>;
     'timeRange': ImpressionShareTimeRange;
+    /**
+     * Pagination. Default pageSize is 100; maximum pageSize is 10000.
+     */
     'pagination'?: RequestPagination;
     'options'?: ImpressionShareOptions;
 }
+
+export enum ImpressionShareQueryRequestFieldsEnum {
+    Day = 'day',
+    Week = 'week',
+    AppName = 'appName',
+    PromotedObjectId = 'promotedObjectId',
+    CountryOrRegion = 'countryOrRegion',
+    SearchTerm = 'searchTerm',
+    LowImpressionShare = 'lowImpressionShare',
+    HighImpressionShare = 'highImpressionShare',
+    Rank = 'rank',
+    SearchPopularity1to5 = 'searchPopularity1to5'
+}
+
 
