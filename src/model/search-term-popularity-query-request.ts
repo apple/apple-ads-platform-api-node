@@ -27,6 +27,10 @@ import type { Sorting } from './sorting';
  */
 export interface SearchTermPopularityQueryRequest {
     /**
+     * Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. 
+     */
+    'fields': Array<SearchTermPopularityQueryRequestFieldsEnum>;
+    /**
      * Filter conditions to narrow results.
      */
     'filters'?: Array<Filter>;
@@ -37,4 +41,15 @@ export interface SearchTermPopularityQueryRequest {
     'timeRange': SearchTermPopularityTimeRange;
     'pagination'?: RequestPagination;
 }
+
+export enum SearchTermPopularityQueryRequestFieldsEnum {
+    CountryOrRegion = 'countryOrRegion',
+    Genre = 'genre',
+    SearchTerm = 'searchTerm',
+    RankInGenre = 'rankInGenre',
+    SearchPopularityInGenre = 'searchPopularityInGenre',
+    SearchPopularity1to100 = 'searchPopularity1to100',
+    SearchPopularity1to5 = 'searchPopularity1to5'
+}
+
 

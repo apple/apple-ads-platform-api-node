@@ -11,12 +11,11 @@
 
 
 /**
- * Channel type for a reporting campaign\'s ads.
+ * Fixed to UTC. Not user-configurable.
  */
 
-export enum ReportingAdChannelType {
-    Search = 'SEARCH',
-    Display = 'DISPLAY'
+export enum LowVolumeSearchTermTimeZone {
+    Utc = 'UTC'
 }
 
 

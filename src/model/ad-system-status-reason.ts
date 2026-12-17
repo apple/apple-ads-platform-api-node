@@ -30,8 +30,7 @@ export enum AdSystemStatusReason {
     ProductPageInsufficientAssets = 'PRODUCT_PAGE_INSUFFICIENT_ASSETS',
     ProductPageUnavailable = 'PRODUCT_PAGE_UNAVAILABLE',
     CreativeInvalid = 'CREATIVE_INVALID',
-    CreativePending = 'CREATIVE_PENDING',
-    CreativeLocaleIncompatible = 'CREATIVE_LOCALE_INCOMPATIBLE'
+    CreativePending = 'CREATIVE_PENDING'
 }
 
 

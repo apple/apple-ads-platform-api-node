@@ -15,15 +15,15 @@
  */
 export interface ImpressionShareTimeRange {
     /**
-     * Start date in YYYY-MM-DD format.
+     * Start date in YYYY-MM-DD format. Must be on or after 2020-04-12. Must be a Sunday when granularity is WEEKLY_SUN_SAT. 
      */
     'start': string;
     /**
-     * End date in YYYY-MM-DD format.
+     * End date in YYYY-MM-DD format (inclusive). Must not be in the future (UTC). The range may span at most 30 days for DAILY and 28 days for WEEKLY_SUN_SAT. 
      */
     'end': string;
     /**
-     * Fixed to UTC. Not user-configurable.
+     * Optional. Fixed to UTC; any other value is rejected.
      */
     'timeZone'?: ImpressionShareTimeRangeTimeZoneEnum;
     /**

@@ -167,6 +167,10 @@ import type { LocationQueryResponse } from '../model';
 // @ts-ignore
 import type { LocationResponse } from '../model';
 // @ts-ignore
+import type { LowVolumeSearchTermQueryRequest } from '../model';
+// @ts-ignore
+import type { LowVolumeSearchTermQueryResponse } from '../model';
+// @ts-ignore
 import type { MeResponse } from '../model';
 // @ts-ignore
 import type { NegativeKeywordCreate } from '../model';
@@ -2390,7 +2394,7 @@ export const AppleAdsApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+         * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
          * @summary Query app impression share data
          * @param {string} xApContext 
          * @param {ImpressionShareQueryRequest} impressionShareQueryRequest 
@@ -2734,6 +2738,47 @@ export const AppleAdsApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(queryRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account\'s currency. 
+         * @summary Query app low volume search term data
+         * @param {string} xApContext 
+         * @param {LowVolumeSearchTermQueryRequest} lowVolumeSearchTermQueryRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        lowVolumeSearchTermQuery: async (xApContext: string, lowVolumeSearchTermQueryRequest: LowVolumeSearchTermQueryRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xApContext' is not null or undefined
+            assertParamExists('lowVolumeSearchTermQuery', 'xApContext', xApContext)
+            // verify required parameter 'lowVolumeSearchTermQueryRequest' is not null or undefined
+            assertParamExists('lowVolumeSearchTermQuery', 'lowVolumeSearchTermQueryRequest', lowVolumeSearchTermQueryRequest)
+            const localVarPath = `/insights/apps/searchterm-low-volume/query`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, UNUSED_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xApContext != null) {
+                localVarHeaderParameter['X-Ap-Context'] = String(xApContext);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(lowVolumeSearchTermQueryRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3412,7 +3457,7 @@ export const AppleAdsApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+         * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
          * @summary Query Location Groups
          * @param {string} xApContext 
          * @param {QueryRequest} queryRequest A query object to filter, sort, and paginate the results
@@ -3732,7 +3777,7 @@ export const AppleAdsApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+         * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
          * @summary Query target CPA suggestion
          * @param {string} xApContext 
          * @param {RecommendationQueryRequest} recommendationQueryRequest 
@@ -4945,7 +4990,7 @@ export const AppleAdsApiFp = function(configuration?: Configuration) {
             return (axios: AxiosInstance, basePath: string) => createRequestFunction(localVarAxiosArgs)(axios, basePath);
         },
         /**
-         * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+         * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
          * @summary Query app impression share data
          * @param {string} xApContext 
          * @param {ImpressionShareQueryRequest} impressionShareQueryRequest 
@@ -5043,6 +5088,18 @@ export const AppleAdsApiFp = function(configuration?: Configuration) {
          */
         async keywordsQueryPost(xApContext: string, queryRequest?: QueryRequest, options?: RawAxiosRequestConfig): Promise<(axios: AxiosInstance, basePath: string) => AxiosPromise<KeywordQueryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.keywordsQueryPost(xApContext, queryRequest, options);
+            return (axios: AxiosInstance, basePath: string) => createRequestFunction(localVarAxiosArgs)(axios, basePath);
+        },
+        /**
+         * Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account\'s currency. 
+         * @summary Query app low volume search term data
+         * @param {string} xApContext 
+         * @param {LowVolumeSearchTermQueryRequest} lowVolumeSearchTermQueryRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async lowVolumeSearchTermQuery(xApContext: string, lowVolumeSearchTermQueryRequest: LowVolumeSearchTermQueryRequest, options?: RawAxiosRequestConfig): Promise<(axios: AxiosInstance, basePath: string) => AxiosPromise<LowVolumeSearchTermQueryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.lowVolumeSearchTermQuery(xApContext, lowVolumeSearchTermQueryRequest, options);
             return (axios: AxiosInstance, basePath: string) => createRequestFunction(localVarAxiosArgs)(axios, basePath);
         },
         /**
@@ -5242,7 +5299,7 @@ export const AppleAdsApiFp = function(configuration?: Configuration) {
             return (axios: AxiosInstance, basePath: string) => createRequestFunction(localVarAxiosArgs)(axios, basePath);
         },
         /**
-         * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+         * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
          * @summary Query Location Groups
          * @param {string} xApContext 
          * @param {QueryRequest} queryRequest A query object to filter, sort, and paginate the results
@@ -5338,7 +5395,7 @@ export const AppleAdsApiFp = function(configuration?: Configuration) {
             return (axios: AxiosInstance, basePath: string) => createRequestFunction(localVarAxiosArgs)(axios, basePath);
         },
         /**
-         * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+         * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
          * @summary Query target CPA suggestion
          * @param {string} xApContext 
          * @param {RecommendationQueryRequest} recommendationQueryRequest 
@@ -6133,7 +6190,7 @@ export class AppleAdsApi extends BaseAPI {
     }
 
     /**
-     * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+     * Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
      * @summary Query app impression share data
      * @param {string} xApContext 
      * @param {ImpressionShareQueryRequest} impressionShareQueryRequest 
@@ -6231,6 +6288,18 @@ export class AppleAdsApi extends BaseAPI {
      */
     public keywordsQueryPost(xApContext: string, queryRequest?: QueryRequest, options?: RawAxiosRequestConfig) {
         return AppleAdsApiFp(this.configuration).keywordsQueryPost(xApContext, queryRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account\'s currency. 
+     * @summary Query app low volume search term data
+     * @param {string} xApContext 
+     * @param {LowVolumeSearchTermQueryRequest} lowVolumeSearchTermQueryRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public lowVolumeSearchTermQuery(xApContext: string, lowVolumeSearchTermQueryRequest: LowVolumeSearchTermQueryRequest, options?: RawAxiosRequestConfig) {
+        return AppleAdsApiFp(this.configuration).lowVolumeSearchTermQuery(xApContext, lowVolumeSearchTermQueryRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6430,7 +6499,7 @@ export class AppleAdsApi extends BaseAPI {
     }
 
     /**
-     * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+     * Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
      * @summary Query Location Groups
      * @param {string} xApContext 
      * @param {QueryRequest} queryRequest A query object to filter, sort, and paginate the results
@@ -6526,7 +6595,7 @@ export class AppleAdsApi extends BaseAPI {
     }
 
     /**
-     * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+     * Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
      * @summary Query target CPA suggestion
      * @param {string} xApContext 
      * @param {RecommendationQueryRequest} recommendationQueryRequest 
