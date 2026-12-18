@@ -29,7 +29,7 @@ export interface SearchTermPopularityQueryRequest {
     /**
      * Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. 
      */
-    'fields': Array<SearchTermPopularityQueryRequestFieldsEnum>;
+    'fields'?: Array<SearchTermPopularityQueryRequestFieldsEnum>;
     /**
      * Filter conditions to narrow results.
      */
