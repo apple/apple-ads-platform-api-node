@@ -8,3 +8,4 @@ coverage/
 
 dependency-info/
 .yarn
+.DS_Store
